@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caju Delivery — Feito aqui, pra quem é daqui</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8521A;
+    --orange-dark: #C44010;
+    --orange-light: #F47A45;
+    --yellow: #F5C842;
+    --white: #FFFFFF;
+    --off-white: #FFF8F3;
+    --dark: #1A0A00;
+    --text: #3D1F00;
+    --card-bg: rgba(255,255,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(232,82,26,0.97);
+    backdrop-filter: blur(10px);
+    padding: 12px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+  }
+  nav.scrolled { padding: 8px 5%; background: rgba(196,64,16,0.98); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: white; letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-weight: 700; font-size: 0.9rem; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow); color: var(--dark) !important;
+    padding: 8px 20px; border-radius: 50px;
+    font-weight: 900 !important;
+  }
+  .nav-cta:hover { background: white; color: var(--orange) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 3px; background: white; border-radius: 3px; transition: 0.3s; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 60%, #8B2500 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(245,200,66,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .hero-content {
+    flex: 1; z-index: 2; max-width: 600px;
+    animation: slideIn 0.8s ease-out;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); color: var(--yellow);
+    padding: 8px 16px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 800; margin-bottom: 20px;
+    border: 1px solid rgba(245,200,66,0.3);
+    backdrop-filter: blur(5px);
+  }
+  .hero-badge span { animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: white; line-height: 1.0; margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .hero-title em { color: var(--yellow); font-style: normal; }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6; margin-bottom: 32px; max-width: 480px;
+    font-weight: 600;
+  }
+  .hero-checks {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    color: white; padding: 8px 14px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .check-item::before { content: '✔'; color: var(--yellow); }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn-primary {
+    background: var(--yellow); color: var(--dark);
+    padding: 16px 32px; border-radius: 50px;
+    font-weight: 900; font-size: 1rem;
+    text-decoration: none; display: inline-block;
+    transition: all 0.3s; box-shadow: 0 6px 24px rgba(245,200,66,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(245,200,66,0.6);
+    background: white;
+  }
+  .btn-secondary {
+    background: transparent; color: white;
+    padding: 16px 32px; border-radius: 50px;
+    font-weight: 900; font-size: 1rem;
+    text-decoration: none; display: inline-block;
+    border: 2px solid rgba(255,255,255,0.6);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: white; transform: translateY(-3px);
+  }
+  .hero-visual {
+    flex: 0 0 auto; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    animation: floatIn 0.8s 0.2s ease-out both;
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .mascot-wrap {
+    width: 320px; height: 380px;
+    position: relative;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+  .mascot-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 80px 5%; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--orange); margin-bottom: 48px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+  /* ===== PROBLEMA ===== */
+  #problema {
+    background: var(--orange);
+    color: white;
+  }
+  #problema .section-title { color: white; }
+  #problema .section-subtitle { color: rgba(255,255,255,0.8); }
+  .problema-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 28px;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s, background 0.3s;
+  }
+  .problema-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.2);
+  }
+  .problema-icon { font-size: 2.5rem; margin-bottom: 14px; }
+  .problema-card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 10px; color: var(--yellow); }
+  .problema-card p { font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.85); font-weight: 600; }
+  .frase-destaque {
+    margin-top: 48px;
+    background: rgba(0,0,0,0.2);
+    border-left: 4px solid var(--yellow);
+    padding: 20px 28px; border-radius: 0 12px 12px 0;
+    font-size: 1.3rem; font-weight: 900; color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px;
+  }
+
+  /* ===== SOLUÇÃO ===== */
+  #solucao { background: var(--off-white); }
+  #solucao .section-title { color: var(--orange); }
+  .solucao-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .solucao-text p {
+    font-size: 1.05rem; line-height: 1.8; color: var(--text);
+    font-weight: 600; margin-bottom: 32px;
+  }
+  .beneficio-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px; border-radius: 14px;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 14px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .beneficio-item:hover { transform: translateX(6px); box-shadow: 0 4px 20px rgba(232,82,26,0.15); }
+  .beneficio-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .beneficio-item h4 { font-weight: 900; font-size: 0.95rem; margin-bottom: 4px; color: var(--orange); }
+  .beneficio-item p { font-size: 0.88rem; color: #666; font-weight: 600; }
+  .solucao-img {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-big {
+    width: 100%; max-width: 380px;
+    background: var(--orange);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(232,82,26,0.3);
+  }
+  .logo-big img { width: 100%; }
+
+  /* ===== COMO FUNCIONA ===== */
+  #como-funciona {
+    background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 100%);
+    color: white;
+  }
+  #como-funciona .section-title { color: white; }
+  #como-funciona .section-subtitle { color: rgba(255,255,255,0.8); }
+  .steps-container { display: flex; gap: 0; position: relative; flex-wrap: wrap; }
+  .step {
+    flex: 1; min-width: 200px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 20px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -12px; top: 36px;
+    font-size: 1.8rem; color: var(--yellow);
+    z-index: 1;
+  }
+  .step-num {
+    width: 70px; height: 70px;
+    background: var(--yellow); color: var(--dark);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    margin-bottom: 16px; flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(245,200,66,0.4);
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 10px; }
+  .step h3 { font-weight: 900; font-size: 1rem; margin-bottom: 8px; }
+  .step p { font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 600; }
+  .promo-banner {
+    margin-top: 60px;
+    background: var(--yellow); color: var(--dark);
+    border-radius: 20px; padding: 32px 40px;
+    text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .promo-banner .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; line-height: 1; color: var(--orange);
+  }
+  .promo-banner h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+  .promo-banner p { font-size: 0.95rem; font-weight: 700; }
+
+  /* ===== PLANOS ===== */
+  #planos { background: white; }
+  #planos .section-title { color: var(--orange); }
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .plan-card {
+    border-radius: 24px; padding: 36px; position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .plan-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+  .plan-basic {
+    background: var(--off-white);
+    border: 2px solid #eee;
+  }
+  .plan-recommended {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    box-shadow: 0 10px 40px rgba(232,82,26,0.3);
+  }
+  .plan-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--yellow); color: var(--dark);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 900; text-transform: uppercase;
+  }
+  .plan-label {
+    font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 8px;
+    color: var(--orange);
+  }
+  .plan-recommended .plan-label { color: rgba(255,255,255,0.7); }
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .plan-desc {
+    font-size: 0.9rem; font-weight: 700;
+    margin-bottom: 28px; color: #666;
+  }
+  .plan-recommended .plan-desc { color: rgba(255,255,255,0.8); }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li {
+    padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.92rem; font-weight: 700;
+  }
+  .plan-recommended .plan-features li { border-bottom-color: rgba(255,255,255,0.15); }
+  .plan-features li::before { content: '✓'; color: var(--orange); font-weight: 900; flex-shrink: 0; }
+  .plan-recommended .plan-features li::before { color: var(--yellow); }
+  .plan-cta {
+    display: block; text-align: center;
+    padding: 14px; border-radius: 50px;
+    font-weight: 900; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .plan-basic .plan-cta {
+    background: var(--orange); color: white;
+  }
+  .plan-basic .plan-cta:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  .plan-recommended .plan-cta {
+    background: var(--yellow); color: var(--dark);
+  }
+  .plan-recommended .plan-cta:hover { background: white; }
+  .plan-extras {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .plan-extras h4 { font-size: 0.85rem; font-weight: 900; margin-bottom: 12px; color: var(--yellow); }
+  .extra-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 10px; font-size: 0.88rem;
+  }
+  .extra-item .badge {
+    background: rgba(255,255,255,0.2); color: var(--yellow);
+    padding: 2px 8px; border-radius: 50px; font-size: 0.75rem;
+    font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* ===== PAGAMENTOS ===== */
+  #pagamentos {
+    background: var(--off-white);
+  }
+  #pagamentos .section-title { color: var(--orange-dark); }
+  .payment-card {
+    background: white; border-radius: 20px; padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s; border-top: 4px solid transparent;
+  }
+  .payment-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(232,82,26,0.12);
+    border-top-color: var(--orange);
+  }
+  .payment-card .pay-icon { font-size: 2.8rem; margin-bottom: 14px; }
+  .payment-card h3 { font-weight: 900; font-size: 1.1rem; margin-bottom: 8px; color: var(--orange); }
+  .payment-card p { font-size: 0.9rem; line-height: 1.6; color: #666; font-weight: 600; }
+
+  /* ===== DIVULGAÇÃO ===== */
+  #divulgacao {
+    background: linear-gradient(135deg, #FFF8F3 0%, #FFE8D6 100%);
+  }
+  #divulgacao .section-title { color: var(--orange); }
+  .divulg-card {
+    background: white; border-radius: 20px; padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s; text-align: center;
+  }
+  .divulg-card:hover { transform: translateY(-6px); }
+  .divulg-icon {
+    width: 70px; height: 70px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .divulg-card h3 { font-weight: 900; color: var(--orange); margin-bottom: 10px; }
+  .divulg-card p { font-size: 0.9rem; color: #666; font-weight: 600; line-height: 1.6; }
+
+  /* ===== BENEFÍCIOS SOLARES ===== */
+  #beneficios {
+    background: linear-gradient(135deg, var(--orange) 0%, #C44010 100%);
+    color: white;
+  }
+  #beneficios .section-title { color: white; }
+  #beneficios .section-subtitle { color: rgba(255,255,255,0.8); }
+  .solar-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px; padding: 28px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+  }
+  .solar-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .solar-card .sol-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .solar-card h3 { color: var(--yellow); font-weight: 900; margin-bottom: 8px; }
+  .solar-card p { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 600; line-height: 1.6; }
+  .solar-cta-box {
+    margin-top: 48px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(245,200,66,0.4);
+    border-radius: 20px; padding: 36px;
+    text-align: center;
+  }
+  .solar-cta-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--yellow); margin-bottom: 12px; }
+  .solar-cta-box p { color: rgba(255,255,255,0.85); font-weight: 600; margin-bottom: 24px; }
+
+  /* ===== PROMOÇÃO ===== */
+  #promocao { background: white; }
+  #promocao .section-title { color: var(--orange); }
+  .promo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+  .promo-card {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: white; border-radius: 20px; padding: 36px 28px; text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 24px rgba(232,82,26,0.25);
+  }
+  .promo-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(232,82,26,0.4); }
+  .promo-card .p-icon { font-size: 3rem; margin-bottom: 12px; }
+  .promo-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--yellow); letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .promo-card p { font-size: 0.9rem; font-weight: 700; color: rgba(255,255,255,0.85); }
+  .urgencia-box {
+    background: #FFF3E0; border: 2px dashed var(--orange);
+    border-radius: 16px; padding: 28px; text-align: center;
+  }
+  .urgencia-box p { font-size: 1.1rem; font-weight: 900; color: var(--orange); }
+  .urgencia-box span { display: block; font-size: 0.9rem; color: #666; font-weight: 600; margin-top: 6px; }
+
+  /* ===== CTA FINAL ===== */
+  #cta-final {
+    background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 50%, var(--orange-light) 100%);
+    text-align: center; padding: 100px 5%;
+  }
+  #cta-final h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: white; letter-spacing: 3px; margin-bottom: 20px;
+    line-height: 1;
+  }
+  #cta-final h2 span { color: var(--yellow); }
+  #cta-final p { color: rgba(255,255,255,0.85); font-size: 1.1rem; font-weight: 600; max-width: 580px; margin: 0 auto 40px; }
+  .cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+  .btn-wpp {
+    background: #25D366; color: white;
+    padding: 18px 36px; border-radius: 50px;
+    font-weight: 900; font-size: 1rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s; box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  }
+  .btn-wpp:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.5); background: #1da855; }
+  .btn-email {
+    background: white; color: var(--orange);
+    padding: 18px 36px; border-radius: 50px;
+    font-weight: 900; font-size: 1rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s; box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .btn-email:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+  .btn-yellow {
+    background: var(--yellow); color: var(--dark);
+    padding: 18px 36px; border-radius: 50px;
+    font-weight: 900; font-size: 1rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s; box-shadow: 0 6px 20px rgba(245,200,66,0.4);
+  }
+  .btn-yellow:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(245,200,66,0.5); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.7);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+  .footer-brand .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: white; letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .footer-brand .tagline { color: var(--orange-light); font-weight: 700; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; }
+  footer h4 { color: white; font-weight: 900; margin-bottom: 16px; font-size: 0.95rem; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--orange-light); }
+  .footer-contact a {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.88rem; font-weight: 600; margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--yellow); }
+  .footer-contact .icon { font-size: 1.1rem; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: gap;
+    font-size: 0.82rem; gap: 12px;
+  }
+
+  /* ===== FLOATING WPP ===== */
+  .float-wpp {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    text-decoration: none; color: white; font-size: 1.8rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: wppPulse 2s infinite;
+  }
+  .float-wpp:hover { transform: scale(1.15); box-shadow: 0 10px 32px rgba(37,211,102,0.6); }
+  @keyframes wppPulse {
+    0%,100%{ box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0.4); }
+    50%{ box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 0 0 12px rgba(37,211,102,0); }
+  }
+
+  /* ===== REVEAL ANIMATION ===== */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .solucao-layout { grid-template-columns: 1fr; }
+    .solucao-img { display: none; }
+    .steps-container { flex-direction: column; align-items: center; }
+    .step:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    #hero { flex-direction: column; text-align: center; padding-top: 90px; gap: 40px; }
+    .hero-checks { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { order: -1; }
+    .mascot-wrap { width: 220px; height: 260px; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--orange-dark); padding: 20px; gap: 16px; }
+    .hamburger { display: flex; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .promo-banner { flex-direction: column; }
+    #cta-final h2 { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5584996642612" target="_blank" class="float-wpp" title="Falar no WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span>CAJU DELIVERY</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#problema">O Problema</a>
+    <a href="#solucao">A Solução</a>
+    <a href="#planos">Planos</a>
+    <a href="#impulsiona">Impulsiona</a>
+    <a href="#beneficios">Benefícios</a>
+    <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="nav-cta">Cadastrar</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🟠</span> Parnamirim e Natal — RN
+    </div>
+    <h1 class="hero-title">O App de Delivery que <em>Valoriza</em> o Comércio Local</h1>
+    <p class="hero-subtitle">Conectamos sua empresa a mais clientes em Parnamirim e Natal com taxas justas e parceria de verdade.</p>
+    <div class="hero-checks">
+      <div class="check-item">Taxas mais justas</div>
+      <div class="check-item">Divulgação regional</div>
+      <div class="check-item">Sem fidelidade</div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="btn-primary">🍊 Cadastrar minha empresa</a>
+      <a href="https://wa.me/5584996642612" target="_blank" class="btn-secondary">💬 Falar com o Caju</a>
+    </div>
+  </div>
+  <div class="hero-visual" style="display:flex;align-items:center;justify-content:center;">
+    
+  </div>
+</section>
+
+<!-- O PROBLEMA -->
+<section id="problema">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">O Problema dos Apps Tradicionais</h2>
+    <p class="section-subtitle reveal">Você trabalha muito, mas os grandes apps ficam com boa parte do seu lucro.</p>
+    <div class="grid-2 reveal">
+      <div class="problema-card">
+        <div class="problema-icon">💸</div>
+        <h3>Taxas Abusivas</h3>
+        <p>Grandes apps cobram comissões que chegam a 30%, comprometendo diretamente sua margem de lucro a cada pedido.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-icon">👻</div>
+        <h3>Pouca Visibilidade</h3>
+        <p>Seu negócio se perde entre milhares de restaurantes sem destaque real para o público local da sua região.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-icon">🚫</div>
+        <h3>Falta de Apoio Local</h3>
+        <p>Nenhum investimento real no crescimento da sua empresa. Plataformas não se importam com o pequeno empreendedor.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-icon">🤖</div>
+        <h3>Sistema Impessoal</h3>
+        <p>Nem comerciantes nem entregadores são valorizados. Você é apenas mais um número em uma plataforma nacional.</p>
+      </div>
+    </div>
+    <div class="frase-destaque reveal">
+      "Vender muito nem sempre significa lucrar bem. É hora de mudar esse jogo."
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">A Solução: <span style="color:var(--orange)">Caju Delivery</span></h2>
+    <p class="section-subtitle reveal">Nascemos para criar um ecossistema justo onde todos crescem juntos.</p>
+    <div class="solucao-layout reveal">
+      <div class="solucao-text">
+        <p>O <strong>Caju Delivery</strong> nasceu para criar um ecossistema justo de delivery, onde comerciantes, entregadores e clientes crescem juntos. Somos mais que um app — somos parceiros do seu crescimento.</p>
+        <div class="beneficio-item">
+          <div class="beneficio-icon">🏠</div>
+          <div>
+            <h4>Valorização Local</h4>
+            <p>Prioridade para empresas de Parnamirim e Natal. Feito aqui, pra quem é daqui.</p>
+          </div>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon">💰</div>
+          <div>
+            <h4>Taxas Acessíveis</h4>
+            <p>Comissões que respeitam sua margem de lucro. A partir de apenas 10%.</p>
+          </div>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon">🤝</div>
+          <div>
+            <h4>Parceria Real</h4>
+            <p>Seu crescimento também é o nosso. Investimos no sucesso da sua empresa.</p>
+          </div>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon">📈</div>
+          <div>
+            <h4>Crescimento Conjunto</h4>
+            <p>Investimos na divulgação da sua empresa com campanhas regionais e redes sociais.</p>
+          </div>
+        </div>
+      </div>
+      <div class="solucao-img">
+        <div class="logo-big">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal" style="color:white">Como Funciona</h2>
+    <p class="section-subtitle reveal">Simples, rápido e sem burocracia.</p>
+    <div class="steps-container reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">📋</div>
+        <h3>Cadastre sua empresa</h3>
+        <p>Processo simples e rápido. Em minutos seu negócio está no ar.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">🔔</div>
+        <h3>Receba pedidos</h3>
+        <p>Clientes da sua região começam a pedir imediatamente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">✅</div>
+        <h3>Escolha seu plano</h3>
+        <p>Você decide como quer operar. Sem fidelidade.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-icon">📊</div>
+        <h3>Cresça com transparência</h3>
+        <p>Controle total das vendas e repasses semanais.</p>
+      </div>
+    </div>
+    <div class="promo-banner reveal">
+      <div>
+        <div class="big-num">30</div>
+        <small style="font-weight:900;font-size:0.85rem;color:var(--orange-dark)">PEDIDOS</small>
+      </div>
+      <div>
+        <h3>🎉 Promoção de Lançamento!</h3>
+        <p>Os primeiros 30 pedidos completamente grátis — sem comissão, sem mensalidade.</p>
+        <p>Comece a vender sem nenhum investimento inicial.</p>
+      </div>
+      <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="btn-primary" style="margin-top:0">Garantir minha vaga</a>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">Escolha seu Plano</h2>
+    <p class="section-subtitle reveal">Flexibilidade total. Cancele quando quiser, sem burocracia.</p>
+    <div class="plans-grid reveal">
+      <!-- PLANO BÁSICO -->
+      <div class="plan-card plan-basic">
+        <div class="plan-label">Plano 1</div>
+        <div class="plan-name">Caju Básico</div>
+        <p class="plan-desc">Para quem já faz a própria entrega</p>
+        <ul class="plan-features">
+          <li>Entrega por conta própria ou retirada no local</li>
+          <li>Comissão a partir de <strong>10%</strong> por pedido</li>
+          <li>Taxa bancária de <strong>5%</strong> sobre pagamentos</li>
+          <li>Mensalidade de <strong>R$ 100/mês</strong> só após <strong>R$ 2.000</strong> em vendas</li>
+          <li>Sem fidelidade — cancele quando quiser</li>
+          <li>30 primeiros pedidos <strong>grátis</strong></li>
+        </ul>
+        <p style="font-size:0.82rem;color:#888;margin-bottom:20px;font-weight:700">💡 Ideal para restaurantes, lanchonetes e lojas com motoboy próprio.</p>
+        <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="plan-cta">Quero este plano</a>
+      </div>
+      <!-- PLANO TAMO JUNTO -->
+      <div class="plan-card plan-recommended">
+        <div class="plan-badge">⭐ Recomendado</div>
+        <div class="plan-label">Plano 2</div>
+        <div class="plan-name">Caju Tamo Junto</div>
+        <p class="plan-desc">Entrega feita pelo Caju Delivery</p>
+        <ul class="plan-features">
+          <li>Logística completa com o Caju</li>
+          <li>Comissão a partir de <strong>10%</strong> por pedido</li>
+          <li>Taxa bancária de <strong>5%</strong> sobre pagamentos</li>
+          <li>Mensalidade de <strong>R$ 150/mês</strong> só após <strong>R$ 2.000</strong> em vendas</li>
+          <li>Sem contrato de fidelidade</li>
+          <li>30 primeiros pedidos <strong>grátis</strong></li>
+        </ul>
+        <div class="plan-extras">
+          <h4>🚀 Diferenciais exclusivos:</h4>
+          <div class="extra-item">
+            <span class="badge">30% reinvestido</span>
+            <span style="font-size:0.88rem;color:rgba(255,255,255,0.85);font-weight:600">Da mensalidade em campanhas e tráfego pago da sua empresa</span>
+          </div>
+          <div class="extra-item">
+            <span class="badge">📱 Redes sociais</span>
+            <span style="font-size:0.88rem;color:rgba(255,255,255,0.85);font-weight:600">Divulgação ativa do seu negócio com alcance regional</span>
+          </div>
+        </div>
+        <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="plan-cta" style="margin-top:20px;display:block">Quero este plano 🤝</a>
+      </div>
+    </div>
+    <div class="frase-destaque reveal" style="background:#FFF3E0;border-left-color:var(--orange);color:var(--orange);margin-top:32px;">
+      "Aqui a gente não só entrega pedidos — ajudamos sua empresa a crescer de verdade."
+    </div>
+  </div>
+</section>
+
+<!-- CAJU IMPULSIONA -->
+<section id="impulsiona" style="background: linear-gradient(135deg, #1A0A00 0%, #3D1F00 100%); color: white;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="text-align:center; margin-bottom: 48px;">
+      <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(245,200,66,0.15);border:1px solid rgba(245,200,66,0.35);padding:8px 20px;border-radius:50px;margin-bottom:18px;">
+        <span style="color:var(--yellow);font-weight:800;font-size:0.85rem;letter-spacing:1px;">⚡ SERVIÇO PREMIUM</span>
+      </div>
+      <h2 class="section-title" style="color:var(--yellow);">Caju Impulsiona</h2>
+      <p style="font-size:1.15rem;font-weight:700;color:rgba(255,255,255,0.85);max-width:640px;margin:0 auto 20px;line-height:1.7;">
+        Implantação Profissional da Loja no Caju Delivery
+      </p>
+      <p style="font-size:0.97rem;color:rgba(255,255,255,0.7);max-width:620px;margin:0 auto;line-height:1.7;font-weight:600;">
+        Deixe sua loja 100% pronta para vender no delivery. A equipe do Caju cuida de toda a configuração para que seu estabelecimento entre no app organizado, bonito e preparado para receber pedidos.
+      </p>
+    </div>
+
+    <!-- AVISO -->
+    <div class="reveal" style="background:rgba(245,200,66,0.12);border:1.5px solid rgba(245,200,66,0.4);border-radius:16px;padding:22px 28px;margin-bottom:48px;display:flex;gap:14px;align-items:flex-start;">
+      <span style="font-size:1.5rem;flex-shrink:0;">⚠️</span>
+      <p style="font-size:0.92rem;font-weight:700;color:rgba(255,255,255,0.85);line-height:1.7;">
+        Ao contratar qualquer plano Caju Impulsiona, sua empresa já entra automaticamente no <strong style="color:var(--yellow);">Plano Caju Tamo Junto</strong>, com entregas feitas pelo Caju Delivery. Você pode alterar o plano futuramente se desejar.
+      </p>
+    </div>
+
+    <!-- PLANOS IMPULSIONA -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;" class="reveal">
+
+      <!-- BASIC -->
+      <div style="background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);border-radius:22px;padding:36px;transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 50px rgba(0,0,0,0.4)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="display:inline-block;background:#22C55E;color:white;font-size:0.75rem;font-weight:900;padding:5px 14px;border-radius:50px;margin-bottom:16px;letter-spacing:1px;">🟢 BASIC</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:2px;color:white;margin-bottom:4px;">Caju Impulsiona Basic</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:#22C55E;line-height:1;margin-bottom:6px;">R$ 297</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:24px;">pagamento único</p>
+        <ul style="list-style:none;margin-bottom:28px;">
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:#22C55E;flex-shrink:0;">✔</span> Cadastro completo da loja no app</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:#22C55E;flex-shrink:0;">✔</span> Inserção de até <strong>30 produtos</strong></li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:#22C55E;flex-shrink:0;">✔</span> Configuração de taxas e horários</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:#22C55E;flex-shrink:0;">✔</span> Ajuste de logo e identidade visual</li>
+          <li style="padding:9px 0;font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:#22C55E;flex-shrink:0;">✔</span> Organização básica do cardápio</li>
+        </ul>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:22px;">💡 Ideal para quem quer começar rápido no delivery.</p>
+        <a href="https://wa.me/5584996642612?text=Quero%20o%20Caju%20Impulsiona%20Basic%20-%20R%24%20297" target="_blank" style="display:block;text-align:center;background:#22C55E;color:white;padding:14px;border-radius:50px;font-weight:900;font-size:0.95rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#16a34a'" onmouseout="this.style.background='#22C55E'">Quero o Basic</a>
+      </div>
+
+      <!-- PRO -->
+      <div style="background:rgba(245,200,66,0.08);border:1.5px solid rgba(245,200,66,0.35);border-radius:22px;padding:36px;transition:transform 0.3s,box-shadow 0.3s;position:relative;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 50px rgba(245,200,66,0.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="display:inline-block;background:var(--yellow);color:var(--dark);font-size:0.75rem;font-weight:900;padding:5px 14px;border-radius:50px;margin-bottom:16px;letter-spacing:1px;">🟡 PRO</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:2px;color:white;margin-bottom:4px;">Caju Impulsiona Pro</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--yellow);line-height:1;margin-bottom:6px;">R$ 397</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:24px;">pagamento único</p>
+        <ul style="list-style:none;margin-bottom:28px;">
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--yellow);flex-shrink:0;">✔</span> Tudo do plano Basic</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--yellow);flex-shrink:0;">✔</span> Até <strong>60 produtos</strong> cadastrados</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--yellow);flex-shrink:0;">✔</span> Organização estratégica do cardápio</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--yellow);flex-shrink:0;">✔</span> Categorias otimizadas para pedidos</li>
+          <li style="padding:9px 0;font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--yellow);flex-shrink:0;">✔</span> Padronização das descrições</li>
+        </ul>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:22px;">💡 Ideal para quem quer uma loja mais profissional no app.</p>
+        <a href="https://wa.me/5584996642612?text=Quero%20o%20Caju%20Impulsiona%20Pro%20-%20R%24%20397" target="_blank" style="display:block;text-align:center;background:var(--yellow);color:var(--dark);padding:14px;border-radius:50px;font-weight:900;font-size:0.95rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='var(--yellow)'">Quero o Pro</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div style="background:linear-gradient(135deg,rgba(232,82,26,0.2) 0%,rgba(196,64,16,0.2) 100%);border:1.5px solid rgba(232,82,26,0.45);border-radius:22px;padding:36px;transition:transform 0.3s,box-shadow 0.3s;position:relative;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 50px rgba(232,82,26,0.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="display:inline-block;background:var(--orange);color:white;font-size:0.75rem;font-weight:900;padding:5px 14px;border-radius:50px;margin-bottom:16px;letter-spacing:1px;">🔴 PREMIUM</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:2px;color:white;margin-bottom:4px;">Caju Impulsiona Premium</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange-light);line-height:1;margin-bottom:6px;">R$ 697</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:24px;">pagamento único</p>
+        <ul style="list-style:none;margin-bottom:28px;">
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--orange-light);flex-shrink:0;">✔</span> Tudo do plano Pro</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--orange-light);flex-shrink:0;">✔</span> Até <strong>150 produtos</strong> cadastrados</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--orange-light);flex-shrink:0;">✔</span> Estruturação completa da loja</li>
+          <li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--orange-light);flex-shrink:0;">✔</span> Otimização de busca dentro do app</li>
+          <li style="padding:9px 0;font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.85);display:flex;gap:10px;align-items:center;"><span style="color:var(--orange-light);flex-shrink:0;">✔</span> Ajustes estratégicos de apresentação</li>
+        </ul>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:22px;">💡 Ideal para mercados, conveniências e cardápios grandes.</p>
+        <a href="https://wa.me/5584996642612?text=Quero%20o%20Caju%20Impulsiona%20Premium%20-%20R%24%20697" target="_blank" style="display:block;text-align:center;background:var(--orange);color:white;padding:14px;border-radius:50px;font-weight:900;font-size:0.95rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--orange-dark)'" onmouseout="this.style.background='var(--orange)'">Quero o Premium</a>
+      </div>
+
+    </div>
+
+    <!-- APÓS IMPLANTAÇÃO -->
+    <div class="reveal" style="margin-top:48px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px;">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--yellow);letter-spacing:2px;margin-bottom:8px;">✅ Após a Implantação</h3>
+      <p style="font-size:0.92rem;color:rgba(255,255,255,0.7);font-weight:700;margin-bottom:24px;">Sua loja passa a operar no Plano Caju Tamo Junto, que inclui:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);padding:14px 16px;border-radius:12px;"><span style="color:var(--yellow);">✔</span><span style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);">Logística de entregas do Caju</span></div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);padding:14px 16px;border-radius:12px;"><span style="color:var(--yellow);">✔</span><span style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);">Comissão a partir de 10% por pedido</span></div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);padding:14px 16px;border-radius:12px;"><span style="color:var(--yellow);">✔</span><span style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);">Taxa de pagamento 5%</span></div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);padding:14px 16px;border-radius:12px;"><span style="color:var(--yellow);">✔</span><span style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);">Repasses semanais automáticos</span></div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);padding:14px 16px;border-radius:12px;"><span style="color:var(--yellow);">✔</span><span style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);">Mensalidade R$ 150/mês só após R$ 2.000 em vendas</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAGAMENTOS -->
+<section id="pagamentos">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">Pagamentos e Repasses</h2>
+    <p class="section-subtitle reveal">Mais controle, menos surpresas. Você sabe exatamente o que vai receber e quando.</p>
+    <div class="grid-4 reveal">
+      <div class="payment-card">
+        <div class="pay-icon">🔒</div>
+        <h3>Pagamentos Seguros</h3>
+        <p>Gateway certificado com processamento automático via Mercado Pago.</p>
+      </div>
+      <div class="payment-card">
+        <div class="pay-icon">👛</div>
+        <h3>Carteira Digital</h3>
+        <p>Controle em tempo real dentro do app. Veja seus ganhos a qualquer momento.</p>
+      </div>
+      <div class="payment-card">
+        <div class="pay-icon">📅</div>
+        <h3>Repasses Semanais</h3>
+        <p>Transferência automática toda semana, sempre no mesmo dia fixo.</p>
+      </div>
+      <div class="payment-card">
+        <div class="pay-icon">⚡</div>
+        <h3>Saque Antecipado</h3>
+        <p>Solicite saque antecipado quando precisar de liquidez imediata.*</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVULGAÇÃO -->
+<section id="divulgacao">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">Divulgação para seu Negócio</h2>
+    <p class="section-subtitle reveal">No Plano Tamo Junto, sua empresa ganha visibilidade onde o cliente realmente está.</p>
+    <div class="grid-3 reveal">
+      <div class="divulg-card">
+        <div class="divulg-icon">🎯</div>
+        <h3>Campanhas Regionais</h3>
+        <p>Ações de marketing focadas em clientes de Parnamirim e Natal, alcançando quem realmente pode virar seu cliente.</p>
+      </div>
+      <div class="divulg-card">
+        <div class="divulg-icon">📱</div>
+        <h3>Presença Digital</h3>
+        <p>Posts, stories e conteúdos nas redes sociais do Caju destacando seus produtos para a audiência local.</p>
+      </div>
+      <div class="divulg-card">
+        <div class="divulg-icon">📍</div>
+        <h3>Ações Locais</h3>
+        <p>Participação em campanhas temáticas e sazonais com foco no público da sua região específica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS SOLARES -->
+<section id="beneficios">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">☀️ Caju Benefícios</h2>
+    <p class="section-subtitle reveal">Mais que delivery — uma rede de vantagens para o seu negócio.</p>
+    <div class="grid-4 reveal">
+      <div class="solar-card">
+        <div class="sol-icon">⚡</div>
+        <h3>Redução na Conta de Energia</h3>
+        <p>Economia real mensal sem alterar seu consumo ou rotina de trabalho.</p>
+      </div>
+      <div class="solar-card">
+        <div class="sol-icon">☀️</div>
+        <h3>Sem Instalação de Placas</h3>
+        <p>Acesso a energia solar de usinas compartilhadas sem obras no telhado.</p>
+      </div>
+      <div class="solar-card">
+        <div class="sol-icon">🏪</div>
+        <h3>Sem Obras no Estabelecimento</h3>
+        <p>Zero interferência nas suas operações diárias e funcionamento.</p>
+      </div>
+      <div class="solar-card">
+        <div class="sol-icon">💰</div>
+        <h3>Sem Investimento Inicial</h3>
+        <p>Comece a economizar na conta de luz sem precisar investir nada.</p>
+      </div>
+    </div>
+    <div class="solar-cta-box reveal">
+      <h3>☀️ Solicite uma Simulação Gratuita</h3>
+      <p>Descubra quanto sua empresa pode economizar na conta de energia todos os meses. É simples, rápido e sem compromisso.</p>
+      <a href="https://wa.me/5584996642612?text=Quero%20uma%20simula%C3%A7%C3%A3o%20gratuita%20do%20Caju%20Benef%C3%ADcios%20energia%20solar" target="_blank" class="btn-yellow">💬 Solicitar simulação grátis</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOÇÃO -->
+<section id="promocao">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title reveal">🎉 Promoção de Lançamento</h2>
+    <p class="section-subtitle reveal">Vagas limitadas para empresas parceiras. Garanta a sua agora!</p>
+    <div class="promo-cards reveal">
+      <div class="promo-card">
+        <div class="p-icon">🆓</div>
+        <h3>30 Pedidos Grátis</h3>
+        <p>Sem comissão nos primeiros 30 pedidos. Comece vendendo sem custos.</p>
+      </div>
+      <div class="promo-card">
+        <div class="p-icon">💳</div>
+        <h3>Mensalidade Zero</h3>
+        <p>Não pague mensalidade até atingir R$ 2.000 em vendas pelo app.</p>
+      </div>
+      <div class="promo-card">
+        <div class="p-icon">⭐</div>
+        <h3>Destaque no App</h3>
+        <p>Maior visibilidade para sua empresa durante o período de lançamento.</p>
+      </div>
+    </div>
+    <div class="urgencia-box reveal">
+      <p>⏰ Condições especiais válidas apenas para os primeiros parceiros!</p>
+      <span>Depois do lançamento oficial, os valores voltam ao normal. Não perca essa chance.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <h2 class="reveal">Entre para o<br><span>Caju Delivery</span></h2>
+  <p class="reveal">Faça parte de um movimento que fortalece o comércio local e cria novas oportunidades para sua empresa. Feito aqui, pra quem é daqui.</p>
+  <div class="cta-btns reveal">
+    <a href="https://wa.me/5584996642612?text=Olá!%20Quero%20cadastrar%20minha%20empresa%20no%20Caju%20Delivery!" target="_blank" class="btn-wpp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      (84) 9 9664-2612
+    </a>
+    <a href="/cdn-cgi/l/email-protection#5b3834352f3a2f341b383a312e3f3e37322d3e292275383436" class="btn-email">
+      📧 <span class="__cf_email__" data-cfemail="80e3efeef4e1f4efc0e3e1eaf5e4e5ece9f6e5f2f9aee3efed">[email&#160;protected]</span>
+    </a>
+    <a href="https://cajudelivery.com/auth/store-registration" target="_blank" class="btn-yellow">
+      🍊 Cadastrar minha empresa
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">CAJU DELIVERY</div>
+      <div class="tagline">Feito aqui, pra quem é daqui.</div>
+      <p>Uma plataforma de delivery regional pensada para valorizar o comércio local de Parnamirim e Natal, criando parcerias verdadeiras com quem empreende na nossa terra.</p>
+      <p style="margin-top:12px;">📍 Parnamirim e Natal — RN</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#problema">O Problema</a></li>
+        <li><a href="#solucao">A Solução</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Planos</h4>
+      <ul>
+        <li><a href="#planos">Caju Básico</a></li>
+        <li><a href="#planos">Caju Tamo Junto</a></li>
+        <li><a href="#promocao">Promoção de Lançamento</a></li>
+        <li><a href="#beneficios">Caju Benefícios</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5584996642612" target="_blank">
+        <span class="icon">💬</span> (84) 9 9664-2612
+      </a>
+      <a href="/cdn-cgi/l/email-protection#f89b97968c998c97b89b99928d9c9d94918e9d8a81d69b9795">
+        <span class="icon">📧</span> <span class="__cf_email__" data-cfemail="6a0905041e0b1e052a090b001f0e0f06031c0f181344090507">[email&#160;protected]</span>
+      </a>
+      <a href="#">
+        <span class="icon">📍</span> Parnamirim e Natal, RN
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Caju Delivery. Todos os direitos reservados.</span>
+    <span style="color:var(--orange-light);">🤝 Juntos, fazemos o comércio local prosperar.</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
